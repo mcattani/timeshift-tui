@@ -1,0 +1,24 @@
+[project]
+name = "timeshift-tui"
+version = "1.0.1"
+description = "TUI para Timeshift"
+readme = "README.md"
+license = "GPL-3.0-only"
+license-files = ["LICENSE"]
+authors = [
+    { name = "The Nerdy Apprentice" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "rich>=15.0.0",
+]
+
+[project.urls]
+Homepage = "https://thenerdyapprentice.blogspot.com/"
+
+[project.scripts]
+timeshift-tui = "timeshift_tui.main:main"
+
+[build-system]
+requires = ["uv_build>=0.12.7,<0.13.0"]
+build-backend = "uv_build"
