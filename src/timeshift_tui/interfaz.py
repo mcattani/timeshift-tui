@@ -1,12 +1,14 @@
 from datetime import datetime
 
 from rich import box
-from rich.console import Console
+from rich.console import Console, Group
 from rich.panel import Panel
 from rich.prompt import Confirm, IntPrompt, Prompt
 from rich.table import Table
+from rich.progress import Progress, BarColumn, TextColumn
+from rich.text import Text
 
-from timeshift_tui.timeshift import Snapshot
+from timeshift_tui.timeshift import Snapshot, Almacenamiento
 
 console = Console()
 
@@ -152,3 +154,69 @@ def confirmar_accion(texto: str) -> bool:
     confirmacion: bool = Confirm.ask(texto, default=False)
 
     return confirmacion
+
+def mostrar_almacenamiento(resultado: Almacenamiento | float | None) -> None:
+    """Muestra información del almacenamiento disponible para Timeshift."""
+
+    # Si hay snapshots -> mostramos el espacio utilizado y disponible.
+    if isinstance(resultado, Almacenamiento):
+
+        # Determinamos el color de la barra según el porcentaje utilizado
+        if resultado.porcentaje_utilizado < 70:
+            color = "green"
+        elif resultado.porcentaje_utilizado <= 85:
+            color = "yellow"
+        else:
+            color = "bold red"
+
+        # Creamos la barra de progreso
+        progreso = Progress(
+            TextColumn("Uso"),
+            BarColumn(bar_width=40, complete_style=color),
+            TextColumn("{task.percentage:.0f}%"),
+            expand=True,
+        )
+
+        # Agregamos una tarea que representa el porcentaje de espacio utilizado.
+        progreso.add_task(
+            "Almacenamiento",
+            total=100,
+            completed=resultado.porcentaje_utilizado,
+        )
+
+        # Convertimos el espacio disponible de bytes a GB
+        espacio_disponible = resultado.espacio_disponible / 1_000_000_000
+
+        # Creamos el texto con los porcentajes y el espacio disponible.
+        informacion = Text()
+        informacion.append(
+            f"Utilizado: {resultado.porcentaje_utilizado:.0f}%"
+        )
+        informacion.append("    ")
+        informacion.append(
+            f"Disponible: {resultado.porcentaje_disponible:.0f}%\n"
+        )
+        informacion.append(
+            f"{espacio_disponible:.1f} GB disponibles",
+            style="bold",
+        )
+
+        # Agrupamos la barra y la información para mostrarlas en un mismo panel.
+        contenido = Group(progreso, informacion)
+        console.print(Panel(contenido, title="Almacenamiento"))
+
+    # Si no hay snapshots -> mostramos el espacio requerido para la tarea
+    elif isinstance(resultado, float):
+
+        # Creamos el texto informativo
+        contenido = Text()
+        contenido.append("Sin snapshots en el sistema.\n\n")
+        contenido.append("Espacio requerido para la primera snapshot: ")
+        contenido.append(f"{resultado:.1f} GB", style="bold")
+
+        # Mostramos el panel.
+        console.print(Panel(contenido, title="Almacenamiento"))
+
+    # Si hay un error -> no se pudo obtener la información.
+    else:
+        mostrar_error("No se pudo obtener información del almacenamiento.")
