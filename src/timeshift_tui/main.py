@@ -10,6 +10,7 @@ from timeshift_tui.interfaz import (
     mostrar_versiones,
     solicitar_comentario,
     solicitar_numero_snapshot,
+    mostrar_almacenamiento
 )
 from timeshift_tui.timeshift import (
     Snapshot,
@@ -18,6 +19,7 @@ from timeshift_tui.timeshift import (
     listar_snapshots,
     obtener_version_timeshift,
     restaurar_snapshot,
+    consultar_almacenamiento
 )
 
 console = Console()
@@ -33,11 +35,15 @@ def main() -> None:
     
     # Llamamos a la función para mostrar el panel con las versiones
     mostrar_versiones(app_version, timeshift_version)
-
+    
+    # Comprobamos que Timeshift está instalado
     if timeshift_version is None:
-        mostrar_error("Timeshift no está instalado o no se pudo obtener su versión.")
-        return
-
+            mostrar_error("Timeshift no está instalado o no se pudo obtener su versión.")
+            return
+    
+    # Mostramos el estado del almacenamiento
+    mostrar_almacenamiento(consultar_almacenamiento())
+    
     try:
         while True:
             # Mostramos el menu
