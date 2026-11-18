@@ -18,6 +18,8 @@ from timeshift_tui.timeshift import (
     listar_snapshots,
     obtener_version_timeshift,
     restaurar_snapshot,
+    consultar_almacenamiento,
+    Almacenamiento
 )
 
 console = Console()
