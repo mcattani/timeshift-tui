@@ -180,7 +180,7 @@ def mostrar_almacenamiento(resultado: Almacenamiento | float | None) -> None:
         progreso.add_task(
         f"{resultado.porcentaje_utilizado:.0f}%",
         total=100,
-        completed=resultado.porcentaje_utilizado,
+        completed=round(resultado.porcentaje_utilizado),
         )
 
         # Convertimos el espacio disponible de bytes a GB
