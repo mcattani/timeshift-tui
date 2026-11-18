@@ -15,6 +15,7 @@ Interfaz de terminal para administrar snapshots de Timeshift desde un menú senc
 - Elimina snapshots después de solicitar confirmación.
 - Restaura snapshots con una advertencia antes de modificar el sistema.
 - Muestra las versiones instaladas de la aplicación y de Timeshift.
+- Al iniciar, muestra el uso y el espacio disponible en el dispositivo configurado para Timeshift; si todavía no hay snapshots, muestra el espacio requerido para la primera.
 
 ## Requisitos
 
