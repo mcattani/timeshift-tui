@@ -211,9 +211,9 @@ def mostrar_almacenamiento(resultado: Almacenamiento | float | None) -> None:
 
         # Creamos el texto informativo
         contenido = Text()
-        contenido.append("Sin snapshots en el sistema.\n\n")
+        contenido.append("Sin snapshots en el sistema.\n")
         contenido.append("Espacio requerido para la primera snapshot: ")
-        contenido.append(f"{resultado:.1f} GB", style="bold")
+        contenido.append(f"{resultado:.1f}GB", style="bold")
 
         # Mostramos el panel.
         console.print(Panel(contenido, 
