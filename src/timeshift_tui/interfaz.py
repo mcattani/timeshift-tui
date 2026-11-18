@@ -173,15 +173,14 @@ def mostrar_almacenamiento(resultado: Almacenamiento | float | None) -> None:
         progreso = Progress(
             TextColumn("Uso"),
             BarColumn(bar_width=40, complete_style=color),
-            TextColumn("{task.percentage:.0f}%"),
             expand=True,
         )
 
         # Agregamos una tarea que representa el porcentaje de espacio utilizado.
         progreso.add_task(
-            "Almacenamiento",
-            total=100,
-            completed=resultado.porcentaje_utilizado,
+        f"{resultado.porcentaje_utilizado:.0f}%",
+        total=100,
+        completed=resultado.porcentaje_utilizado,
         )
 
         # Convertimos el espacio disponible de bytes a GB
@@ -197,13 +196,15 @@ def mostrar_almacenamiento(resultado: Almacenamiento | float | None) -> None:
             f"Disponible: {resultado.porcentaje_disponible:.0f}%\n"
         )
         informacion.append(
-            f"{espacio_disponible:.1f} GB disponibles",
+            f"{espacio_disponible:.1f}GB disponibles",
             style="bold",
         )
 
         # Agrupamos la barra y la información para mostrarlas en un mismo panel.
         contenido = Group(progreso, informacion)
-        console.print(Panel(contenido, title="Almacenamiento"))
+        console.print(Panel(contenido, 
+                            title="Almacenamiento",
+                            width=50,))
 
     # Si no hay snapshots -> mostramos el espacio requerido para la tarea
     elif isinstance(resultado, float):
@@ -215,7 +216,9 @@ def mostrar_almacenamiento(resultado: Almacenamiento | float | None) -> None:
         contenido.append(f"{resultado:.1f} GB", style="bold")
 
         # Mostramos el panel.
-        console.print(Panel(contenido, title="Almacenamiento"))
+        console.print(Panel(contenido, 
+                            title="Almacenamiento",
+                            width=70))
 
     # Si hay un error -> no se pudo obtener la información.
     else:
