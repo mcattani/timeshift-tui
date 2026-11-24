@@ -1,6 +1,6 @@
 [project]
 name = "timeshift-tui"
-version = "1.2.0"
+version = "1.2.1"
 description = "TUI para Timeshift"
 readme = "README.md"
 license = "GPL-3.0-only"

@@ -41,11 +41,11 @@ def main() -> None:
             mostrar_error("Timeshift no está instalado o no se pudo obtener su versión.")
             return
     
-    # Mostramos el estado del almacenamiento
-    mostrar_almacenamiento(consultar_almacenamiento())
-    
     try:
         while True:
+            # Mostramos el estado del almacenamiento
+            mostrar_almacenamiento(consultar_almacenamiento())
+            
             # Mostramos el menu
             opcion_elegida: int = mostrar_menu()
 
